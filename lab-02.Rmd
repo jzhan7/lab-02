@@ -96,6 +96,7 @@ plastic_data_all %>%
   group_by(region) %>% 
   summarise(avg_tot_plastic=mean(total_mismanage_plastic)) %>% 
   arrange(desc(avg_tot_plastic))
+  
 
 
 ```
@@ -105,7 +106,15 @@ plastic_data_all %>%
 
 ```{r Ex3, message = FALSE}
 # Write your code here to answer exercise 3
+total <- plastic_data_all %>%
+  summarise(total_mismanage_plastic = sum(mismanaged_plastic, na.rm = TRUE)) %>%
+  pull(total_mismanage_plastic)
 
+plastic_data_all %>% 
+  mutate(pct_mismanaged_plastic_ocean=mismanaged_plastic/total*100) %>% 
+  group_by(region) %>% 
+  summarise(median(pct_mismanaged_plastic_ocean)) %>% 
+  drop_na()
 
 
 ```

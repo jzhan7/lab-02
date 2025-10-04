@@ -124,7 +124,11 @@ plastic_data_all %>%
 
 ```{r Ex4, message = FALSE}
 # Write your code here to answer exercise 4
+plastic_data_all %>% 
+  rename(pop=population,
+         ocean_plastic=mismanaged_plastic_ocean,
+         plastic=mismanaged_plastic) %>% 
+  mutate(region,str_replace_all(region,"Latin America and The Caribbean","LAC"))
 
 
-
-```
+``` 
